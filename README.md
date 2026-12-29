@@ -1,59 +1,54 @@
 # sc300-entra-lab
 
-Hands-on **Microsoft Entra ID** identity and access management labs, built while preparing for **Microsoft SC-300: Identity and Access Administrator** over a 90-day study plan.
+Hands-on **Microsoft Entra ID** identity and access management labs, built while preparing for **Microsoft SC-300: Identity and Access Administrator**.
 
-Each lab starts from a real-world requirement, then documents what I configured, **why I chose that design over the alternatives**, how I verified it, and what I learned.
+Each lab starts with a requirement, then covers what I configured, **why I chose that design over the alternatives**, how I checked it, and what I learned.
 
 > All tenant IDs, domains, usernames and other identifiers in this repo are redacted or replaced with placeholders (`contoso.onmicrosoft.com`). The labs ran in a personal test tenant, never a production environment.
 
-## Skills demonstrated so far
-- **Identity management:** users, bulk provisioning, joiner/mover/leaver handling, delete and restore, groups (including dynamic membership), group-based licensing
-- **Least-privilege administration:** Entra RBAC, scoped role assignments, administrative units (dynamic and restricted management), custom roles
-- **Tenant configuration:** custom domains, branding, tenant properties, default user permissions
+## Start here
+| Lab | What it covers |
+|---|---|
+| [17: Replacing security defaults with Conditional Access](labs/lab17-security-defaults-to-conditional-access/README.md) | Moving a tenant to Conditional Access without locking anyone out: emergency access account, report-only, What If, go-live |
+| [16: Conditional Access fundamentals](labs/lab16-conditional-access-fundamentals/README.md) | Named locations and first policies: admin sign-in, legacy authentication, MFA outside the office |
+| [25: Azure RBAC vs Entra roles](labs/lab25-azure-rbac-elevate-access/README.md) | Where Entra roles stop and Azure roles start, and how to use elevate access safely |
+| [28: Managed identities and Azure RBAC](labs/lab28-managed-identities-azure-rbac/README.md) | Giving Azure resources access without stored credentials, and cleaning up stale role assignments |
+| [04: Scoped helpdesk delegation](labs/lab04-administrative-units/README.md) | Limiting a helpdesk admin to one administrative unit |
+
+## What the labs cover
+- **Identity management:** users, bulk provisioning, joiner/mover/leaver handling, delete and restore, dynamic groups, group-based licensing
+- **Least-privilege administration:** Entra roles, scoped role assignments, administrative units, custom roles
+- **Conditional Access:** named locations, legacy authentication block, authentication strength for admins, emergency access, report-only and What If testing
+- **Access to Azure resources:** Azure RBAC vs Entra roles, elevate access, managed identities, control-plane and data-plane roles
+- **Tenant and external access:** domains, branding, tenant properties, B2B guest access
 - **Automation:** Microsoft Graph PowerShell
 
-## Coming next in this plan
-Device identities, hybrid identity and external identities (B2B, cross-tenant access) write-ups, then authentication (MFA, passwordless, SSPR), Conditional Access, Identity Protection, workload identities (app registrations, managed identities, consent), and identity governance (PIM, access reviews, entitlement management, lifecycle workflows).
+## All published labs
+| # | Lab |
+|---|---|
+| 01 | [Tenant baseline, lab accounts and Graph PowerShell](labs/lab01-tenant-baseline/README.md) |
+| 02 | [Tenant configuration: domains, branding, properties, user settings](labs/lab02-tenant-configuration/README.md) |
+| 03 | [Entra RBAC and least-privilege role assignment](labs/lab03-entra-rbac/README.md) |
+| 04 | [Scoped helpdesk delegation with administrative units](labs/lab04-administrative-units/README.md) |
+| 05 | [User lifecycle and group-based licensing](labs/lab05-user-lifecycle-licensing/README.md) |
+| 06 | [Dynamic groups, naming and expiration policies](labs/lab06-dynamic-groups/README.md) |
+| 09 | [B2B collaboration and guest access controls](labs/lab09-b2b-guest-access/README.md) |
+| 16 | [Conditional Access fundamentals: named locations and first policies in report-only](labs/lab16-conditional-access-fundamentals/README.md) |
+| 17 | [Replacing security defaults with Conditional Access](labs/lab17-security-defaults-to-conditional-access/README.md) |
+| 25 | [Azure RBAC vs Entra roles, and elevate access end to end](labs/lab25-azure-rbac-elevate-access/README.md) |
+| 28 | [Managed identities (system- vs user-assigned) and hands-on Azure RBAC](labs/lab28-managed-identities-azure-rbac/README.md) |
 
-## Lab index
-
-| # | Lab | Domain | Status |
-|---|---|---|---|
-| 01 | [Tenant baseline, lab accounts and Graph PowerShell](labs/lab01-tenant-baseline/README.md) | D1 | ✅ |
-| 02 | [Tenant configuration: domains, branding, properties, user settings](labs/lab02-tenant-configuration/README.md) | D1 | ✅ |
-| 03 | [Entra RBAC and least-privilege role assignment](labs/lab03-entra-rbac/README.md) | D1 | ✅ |
-| 04 | [Scoped helpdesk delegation with administrative units](labs/lab04-administrative-units/README.md) | D1 | ✅ |
-| 05 | [User lifecycle and group-based licensing](labs/lab05-user-lifecycle-licensing/README.md) | D1 | ✅ |
-| 06 | [Dynamic groups, naming and expiration policies](labs/lab06-dynamic-groups/README.md) | D1 | ✅ |
-| 07 | [Device identities and device settings](labs/lab07-device-identities/README.md) | D1 | ✅ |
-| 08 | [Hybrid identity design and troubleshooting (design exercise)](labs/lab08-hybrid-identity-design/README.md) | D1 | ✅ |
-| 09 | [B2B collaboration and guest access controls](labs/lab09-b2b-guest-access/README.md) | D1 | ✅ |
-| 10 | [Cross-tenant access settings and external identity providers](labs/lab10-cross-tenant-access/README.md) | D1 | ✅ |
-| 11+ | Authentication methods, MFA, SSPR, passwordless | D2 | ⏳ Week 3 |
-
-_The table grows weekly as labs are completed._
-
-## Repo structure
-```
-sc300-entra-lab/
-├── README.md
-├── labs/
-│   ├── lab01-tenant-baseline/
-│   │   ├── README.md          # write-up (from LAB-WRITEUP-TEMPLATE.md)
-│   │   └── screenshots/
-│   └── ...
-└── scripts/                   # reusable Graph PowerShell snippets (redacted)
-```
+Numbers follow my study plan. More write-ups will be added after I check them for private details.
 
 ## Lab environment
-- Microsoft Entra ID test tenant (Free → P2 trial → M365 E5 trial over the plan)
-- Microsoft Entra admin center, Azure portal
+- Microsoft Entra ID test tenant (Free, then P2 trial, then M365 E5 trial)
+- Microsoft Entra admin center and Azure portal
 - Microsoft Graph PowerShell SDK
 
 ## Certification status
 **SC-300: Microsoft Certified: Identity and Access Administrator Associate**, in progress. Target: January 2027.
 
 ## About me
-Service desk leader with 8 years in identity and access operations, now moving into hands-on identity and access management. I work daily with Active Directory and Microsoft Entra ID administration (user lifecycle, MFA, Temporary Access Pass, password resets, just-in-time admin access through PIM), and I'm deepening that into IAM design and governance.
+Service desk leader with 20+ years in IT support, now moving into hands-on identity and access management. I work daily with Active Directory and Microsoft Entra ID: user accounts, MFA, Temporary Access Pass, password resets, and just-in-time admin access through PIM.
 
-📫 [LinkedIn](https://www.linkedin.com/in/adan-adam-fuentes-855830207/)
+[LinkedIn](https://www.linkedin.com/in/adan-adam-fuentes-855830207/)
